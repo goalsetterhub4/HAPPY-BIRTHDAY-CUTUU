@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Girl ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2c0b0e 0%, #0a0203 100%);
+            color: #fff;
+            overflow: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.6), 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+        .btn-glow {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+            transform: scale(1.05);
+        }
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .screen.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* --- HEART FALL / FLOATING ANIMATION --- */
+        .heart-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(239, 68, 68, 0.35);
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="heart-bg-container" id="heartContainer"></div>
+
+    <div class="z-10 w-full max-w-sm flex items-center justify-center">
+
+        <div id="screen-lock" class="screen active flex-col items-center w-full glass rounded-3xl p-6 text-center">
+            <div class="w-20 h-20 rounded-full border-2 border-red-500 overflow-hidden mb-4 mx-auto btn-glow">
+                <img src="profile.jpg" alt="Profile" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'">
+            </div>
+            <h2 class="text-xl font-semibold tracking-wider text-red-400 neon-glow mb-1">LOCKED</h2>
+            <p class="text-xs text-gray-400 mb-6">Click on pictures to loose passkey...</p>
+            
+            <div class="flex justify-center gap-3 mb-6">
+                <div class="w-3 h-3 rounded-full border border-gray-500 dot" id="dot-1"></div>
+                <div class="w-3 h-3 rounded-full border border-gray-500 dot" id="dot-2"></div>
+                <div class="w-3 h-3 rounded-full border border-gray-500 dot" id="dot-3"></div>
+                <div class="w-3 h-3 rounded-full border border-gray-500 dot" id="dot-4"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 max-w-[220px] mx-auto mb-4">
+                <button onclick="pressKey(1)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">1</button>
+                <button onclick="pressKey(2)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">2</button>
+                <button onclick="pressKey(3)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">3</button>
+                <button onclick="pressKey(4)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">4</button>
+                <button onclick="pressKey(5)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">5</button>
+                <button onclick="pressKey(6)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">6</button>
+                <button onclick="pressKey(7)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">7</button>
+                <button onclick="pressKey(8)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">8</button>
+                <button onclick="pressKey(9)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">9</button>
+                <div></div>
+                <button onclick="pressKey(0)" class="w-12 h-12 rounded-full glass flex items-center justify-center text-lg font-medium hover:bg-white/10 active:scale-95 transition">0</button>
+                <button onclick="clearKey()" class="w-12 h-12 rounded-full flex items-center justify-center text-gray-400 hover:text-white active:scale-95 transition"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-2">Passkey = 2026</p>
+        </div>
+
+        <div id="screen-loading" class="screen flex-col items-center justify-center w-full glass rounded-3xl p-8 text-center min-h-[400px]">
+            <div class="text-5xl animate-bounce mb-4">🐼</div>
+            <h2 class="text-lg font-medium text-gray-300">Hmm...</h2>
+            <p class="text-sm text-red-400 neon-glow animate-pulse mt-2">Loading something special...</p>
+            <p class="text-xs text-gray-500 mt-1">JUST FOR YOU</p>
+        </div>
+
+        <div id="screen-intro" class="screen flex-col items-center w-full glass rounded-3xl p-8 text-center">
+            <h1 class="text-2xl font-semibold tracking-wide text-red-500 neon-glow mb-2">It's Your Special Day 🫵❤️</h1>
+            <div class="text-4xl my-6 animate-pulse">🎁</div>
+            <p class="text-sm text-gray-300 mb-8">I made something special for you...</p>
+            <button onclick="changeScreen('screen-birthday')" class="w-full py-3 rounded-full bg-gradient-to-r from-red-600 to-pink-600 font-semibold uppercase tracking-wider btn-glow text-sm">START <i class="fa-solid fa-heart ml-1"></i></button>
+        </div>
+
+        <div id="screen-birthday" class="screen flex-col items-center w-full glass rounded-3xl p-6 text-center">
+            <div class="text-4xl mb-2">🐼</div>
+            <h2 class="cursive text-4xl text-pink-400 mb-6">Happy Birthday My Girl 🎀</h2>
+            <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">You have completed</p>
+            
+            <div class="grid grid-cols-3 gap-2 w-full mb-8">
+                <div class="glass p-3 rounded-xl">
+                    <span class="text-2xl font-bold text-red-400 neon-glow">19</span>
+                    <p class="text-[10px] text-gray-400 uppercase mt-1">Years</p>
+                </div>
+                <div class="glass p-3 rounded-xl">
+                    <span class="text-2xl font-bold text-red-400 neon-glow">0</span>
+                    <p class="text-[10px] text-gray-400 uppercase mt-1">Months</p>
+                </div>
+                <div class="glass p-3 rounded-xl">
+                    <span class="text-2xl font-bold text-red-400 neon-glow">19</span>
+                    <p class="text-[10px] text-gray-400 uppercase mt-1">Days</p>
+                </div>
+            </div>
+            <button onclick="changeScreen('screen-gallery')" class="w-full py-3 rounded-full bg-white/5 border border-white/10 font-medium tracking-wider hover:bg-white/10 transition text-sm">NEXT <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        </div>
+
+        <div id="screen-gallery" class="screen flex-col items-center w-full glass rounded-3xl p-6 text-center">
+            <h2 class="text-xl font-semibold text-red-400 neon-glow mb-1">Special Memories</h2>
+            <p class="text-xs text-gray-400 mb-6">swipe for more ✨</p>
+            
+            <div class="flex gap-4 overflow-x-auto w-full snap-x snap-mandatory no-scrollbar mb-8 pb-2">
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic1.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic2.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic3.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic4.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic5.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic6.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic7.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic8.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic9.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=400'"></div>
+                <div class="w-[85%] shrink-0 snap-center glass p-2 rounded-2xl"><img src="pic10.jpg" class="w-full h-56 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400'"></div>
+            </div>
+
+            <button onclick="changeScreen('screen-letter')" class="w-full py-3 rounded-full bg-gradient-to-r from-red-600 to-pink-600 font-semibold tracking-wider btn-glow text-sm">READ MESSAGE <i class="fa-solid fa-envelope ml-1"></i></button>
+        </div>
+
+        <div id="screen-letter" class="screen flex-col items-center w-full glass rounded-3xl p-6 text-center">
+            <h2 class="text-lg font-semibold text-red-400 neon-glow mb-1">JUST FOR YOU 🪄</h2>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-6">From my heart to yours</p>
+
+            <div id="envelope-zone" onclick="openLetter()" class="w-full py-12 glass rounded-2xl border border-dashed border-red-500/40 cursor-pointer hover:bg-white/5 transition flex flex-col items-center justify-center gap-3">
+                <i class="fa-solid fa-heart text-red-500 text-4xl animate-pulse"></i>
+                <span class="text-xs text-gray-300 font-medium uppercase tracking-wider">Tap to open</span>
+            </div>
+
+            <div id="secret-message" class="hidden w-full text-left glass bg-black/40 p-4 rounded-2xl text-sm leading-relaxed max-h-60 overflow-y-auto mb-6 text-gray-200">
+                <p class="font-semibold text-red-400 mb-2">Happy Birthday, Love ❤️</p>
+                <p class="mb-3">You are the most beautiful part of my life, and I'm so lucky to have you. Your smile makes my days better, and your presence makes everything feel special.</p>
+                <p class="mb-3">I hope your birthday is filled with happiness, love, and endless smiles.</p>
+                <p class="font-semibold text-pink-400">Always stay happy — because your happiness means a lot to me. 💖</p>
+            </div>
+
+            <div class="flex gap-3 w-full">
+                <button onclick="triggerConfetti()" class="flex-1 py-2.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 font-medium text-xs uppercase tracking-wider hover:bg-red-600/30 transition">Celebrate 🎉</button>
+                <button onclick="restartApp()" class="flex-1 py-2.5 rounded-full bg-white/5 border border-white/10 text-gray-400 font-medium text-xs uppercase tracking-wider hover:bg-white/10 transition">Restart 🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const CORRECT_PIN = "2026";
+        let currentInput = "";
+
+        // --- Live Heart Generator ---
+        function createHeart() {
+            const container = document.getElementById('heartContainer');
+            if(!container) return;
+            
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 12; 
+            heart.style.fontSize = size + 'px';
+            
+            const duration = Math.random() * 3 + 4; 
+            heart.style.animationDuration = duration + 's';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+        setInterval(createHeart, 300);
+
+        function changeScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            if(screenId === 'screen-letter') {
+                triggerConfetti();
+            }
+        }
+
+        function pressKey(num) {
+            if (currentInput.length < 4) {
+                currentInput += num;
+                updateDots();
+                
+                if (currentInput.length === 4) {
+                    if (currentInput === CORRECT_PIN) {
+                        setTimeout(() => {
+                            changeScreen('screen-loading');
+                            setTimeout(() => {
+                                changeScreen('screen-intro');
+                            }, 2200);
+                        }, 250);
+                    } else {
+                        setTimeout(() => {
+                            alert("Oops! Wrong code. Try again!");
+                            clearKey();
+                        }, 250);
+                    }
+                }
+            }
+        }
+
+        function clearKey() {
+            currentInput = "";
+            updateDots();
+        }
+
+        function updateDots() {
+            for(let index = 1; index <= 4; index++) {
+                const dot = document.getElementById(`dot-${index}`);
+                if (index <= currentInput.length) {
+                    dot.style.backgroundColor = '#ef4444';
+                    dot.style.borderColor = '#ef4444';
+                } else {
+                    dot.style.backgroundColor = 'transparent';
+                    dot.style.borderColor = '#6b7280';
+                }
+            }
+        }
+
+        function openLetter() {
+            document.getElementById('envelope-zone').classList.add('hidden');
+            document.getElementById('secret-message').classList.remove('hidden');
+            triggerConfetti();
+        }
+
+        function triggerConfetti() {
+            confetti({
+                particleCount: 80,
+                spread: 60,
+                origin: { y: 0.6 },
+                colors: ['#ef4444', '#f472b6', '#ffffff']
+            });
+        }
+
+        function restartApp() {
+            clearKey();
+            document.getElementById('envelope-zone').classList.remove('hidden');
+            document.getElementById('secret-message').classList.add('hidden');
+            changeScreen('screen-lock');
+        }
+    </script>
+</body>
+</html>
